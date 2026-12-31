@@ -169,40 +169,57 @@ function CompactRow({ project }: { project: CompactProject }) {
       transition={{ duration: 0.2 }}
       className="group flex flex-col gap-3 border-b border-line py-4 last:border-b-0 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
     >
-      <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center gap-2">
-          <h3 className="font-display text-base font-bold text-ink transition-colors group-hover:text-frontend">
-            {project.name}
-          </h3>
-          <span className="font-code text-[10px] text-muted">{project.category}</span>
-        </div>
-        <p className="mt-1 text-sm text-muted">{project.description}</p>
-        {project.stack.length ? (
-          <div className="mt-2 flex flex-wrap gap-1.5">
-            {project.stack.map((tech) => (
-              <span
-                key={tech}
-                className="inline-flex items-center gap-1 rounded bg-surface-2 px-1.5 py-0.5 font-code text-[10px] text-muted"
-              >
-                <TechIcon label={tech} className="h-3 w-3" size={12} />
-                {tech}
-              </span>
-            ))}
+      <div className="flex min-w-0 flex-1 items-start gap-3">
+        {project.image ? (
+          <div className="relative h-12 w-16 shrink-0 overflow-hidden rounded-md border border-line bg-bg">
+            <Image
+              src={project.image}
+              alt={`${project.name} preview`}
+              fill
+              sizes="64px"
+              className="object-cover"
+            />
           </div>
         ) : null}
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="font-display text-base font-bold text-ink transition-colors group-hover:text-frontend">
+              {project.name}
+            </h3>
+            <span className="font-code text-[10px] text-muted">{project.category}</span>
+          </div>
+          <p className="mt-1 text-sm text-muted">{project.description}</p>
+          {project.stack.length ? (
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {project.stack.map((tech) => (
+                <span
+                  key={tech}
+                  className="inline-flex items-center gap-1 rounded bg-surface-2 px-1.5 py-0.5 font-code text-[10px] text-muted"
+                >
+                  <TechIcon label={tech} className="h-3 w-3" size={12} />
+                  {tech}
+                </span>
+              ))}
+            </div>
+          ) : null}
+        </div>
       </div>
       <div className="flex shrink-0 flex-wrap items-center gap-2">
-        {project.links.map((link) => (
-          <span
-            key={link.label}
-            aria-disabled="true"
-            title={`${link.label} URL is TODO`}
-            className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-md border border-line px-2.5 py-1.5 text-xs font-medium text-muted opacity-75"
-          >
-            {link.label}
-            <TodoPill />
-          </span>
-        ))}
+        {project.links.map((link) =>
+          link.href ? (
+            <LinkButton key={link.label} item={link} />
+          ) : (
+            <span
+              key={link.label}
+              aria-disabled="true"
+              title={`${link.label} URL is TODO`}
+              className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-md border border-line px-2.5 py-1.5 text-xs font-medium text-muted opacity-75"
+            >
+              {link.label}
+              <TodoPill />
+            </span>
+          )
+        )}
       </div>
     </motion.li>
   );
@@ -242,7 +259,7 @@ export function Projects() {
             index="05"
             eyebrow="More projects / Archive"
             title="Smaller builds, same end-to-end habit."
-            description="Twelve more projects. All demo and repository links are marked TODO until you share them."
+            description="Live client sites link out directly. Remaining demo and repository URLs are marked TODO."
             layer="database"
           />
 

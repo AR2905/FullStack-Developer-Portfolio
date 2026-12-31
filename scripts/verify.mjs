@@ -164,6 +164,23 @@ try {
         const normalRate = await page.evaluate(() => document.querySelector(".orbit-ring")?.getAnimations()[0]?.playbackRate);
         if (normalRate !== 1) problems.push(`Orbit did not resume normal speed: rate=${normalRate}`);
 
+        const assetChecks = await page.evaluate(() => ({
+          resumeLinks: [...document.querySelectorAll('a[href="/Ashish_V_Rathod_Fullstack_Developer.pdf"]')].length,
+          favicon: document.querySelector('link[rel~="icon"]')?.getAttribute("href") ?? null,
+          navLogo: document.querySelector('header img[alt="Ashish V Rathod"]')?.naturalWidth ?? 0,
+          certificateImages: document.querySelectorAll('#certificates img').length,
+          compactThumbs: document.querySelectorAll('#more img').length,
+          compactLiveLinks: [...document.querySelectorAll('#more a[target="_blank"]')].map((a) => a.getAttribute("href")),
+        }));
+        if (assetChecks.resumeLinks < 2) problems.push(`Resume links expected >=2, got ${assetChecks.resumeLinks}`);
+        if (!assetChecks.favicon?.includes("favicon.ico")) problems.push(`Favicon missing: ${assetChecks.favicon}`);
+        if (!assetChecks.navLogo) problems.push("Nav logo did not load");
+        if (assetChecks.certificateImages < 14) problems.push(`Certificate images expected >=14, got ${assetChecks.certificateImages}`);
+        if (assetChecks.compactThumbs < 12) problems.push(`Compact project thumbnails expected >=12, got ${assetChecks.compactThumbs}`);
+        if (assetChecks.compactLiveLinks.length < 4) problems.push(`Compact live links expected >=4, got ${assetChecks.compactLiveLinks.length}`);
+        const resumeRes = await page.request.get(`${BASE}/Ashish_V_Rathod_Fullstack_Developer.pdf`);
+        if (!resumeRes.ok()) problems.push(`Resume PDF status ${resumeRes.status()}`);
+
         const externalLinks = await page.evaluate(() =>
           [...document.querySelectorAll('#top a[target="_blank"]')].map((a) => a.getAttribute("href"))
         );
@@ -208,6 +225,10 @@ try {
         await page.locator('main h1:has-text("Quik CV")').waitFor();
         const detailTitle = await page.locator("main h1").first().innerText();
         if (detailTitle !== "Quik CV") problems.push("Detail view did not load");
+        const galleryCount = await page.locator('[role="dialog"]').count();
+        const galleryImages = await page.locator("main img").count();
+        if (galleryImages < 9) problems.push(`Quik CV gallery images expected >=9, got ${galleryImages}`);
+        if (galleryCount > 0) problems.push("Unexpected dialog on detail page");
         await page.goto(BASE, { waitUntil: "networkidle" });
       }
 

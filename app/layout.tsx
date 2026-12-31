@@ -45,6 +45,10 @@ export const metadata: Metadata = {
   authors: [{ name: profile.name }],
   creator: profile.name,
   alternates: { canonical: "/" },
+  icons: {
+    icon: profile.favicon,
+    shortcut: profile.favicon,
+  },
   openGraph: {
     type: "website",
     url: profile.site,

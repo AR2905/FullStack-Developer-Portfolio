@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { useHydratedReducedMotion } from "@/components/use-hydrated-reduced-motion";
-import { LuArrowDown, LuArrowUpRight, LuLayers } from "react-icons/lu";
+import { LuArrowDown, LuArrowUpRight, LuDownload, LuLayers } from "react-icons/lu";
 import { externalPortfolios, featuredProjects, profile, skillGroups, type Layer } from "@/content/portfolio";
-import { ExternalLink, TodoPill } from "@/components/ui";
+import { ExternalLink } from "@/components/ui";
 import { TransitionLink } from "@/components/transition-link";
 import { SiGithub } from "react-icons/si";
 import { FaLinkedinIn } from "react-icons/fa6";
@@ -406,14 +406,13 @@ export function Hero() {
               transition={{ duration: 0.5, delay: 0.2 }}
               className="mt-8 flex flex-wrap items-center gap-3"
             >
-              <span
-                aria-disabled="true"
-                title="Resume PDF is TODO"
-                className="inline-flex cursor-not-allowed items-center gap-2 rounded-lg bg-ink px-4 py-3 text-sm font-semibold text-bg opacity-85"
+              <ExternalLink
+                href={profile.resumeHref}
+                className="inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-3 text-sm font-semibold text-bg transition-opacity hover:opacity-85"
               >
+                <LuDownload className="h-4 w-4" aria-hidden="true" />
                 View resume
-                <TodoPill label="TODO" />
-              </span>
+              </ExternalLink>
               <ExternalLink
                 href={profile.github}
                 className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-4 py-3 text-sm font-semibold text-ink transition-colors hover:bg-surface-2"

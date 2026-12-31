@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { useHydratedReducedMotion } from "@/components/use-hydrated-reduced-motion";
 import { LuMenu, LuMoon, LuSun, LuX } from "react-icons/lu";
@@ -99,9 +100,13 @@ export function Nav() {
           className="group flex items-center gap-2.5 rounded-lg focus-visible:outline-offset-4"
           aria-label={`${profile.name}, back to top`}
         >
-          <span className="font-display flex h-9 w-9 items-center justify-center rounded-lg border border-frontend/40 bg-frontend/10 text-sm font-extrabold tracking-tight text-frontend transition-transform group-hover:scale-105">
-            {profile.monogram}
-          </span>
+          <Image
+            src={profile.navLogo}
+            alt={profile.name}
+            width={84}
+            height={29}
+            className="h-7 w-auto transition-transform group-hover:scale-105"
+          />
         </a>
 
         <ul className="hidden items-center gap-1 lg:flex">

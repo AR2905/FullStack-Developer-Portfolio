@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import Image from "next/image";
 import { useHydratedReducedMotion } from "@/components/use-hydrated-reduced-motion";
 import { LuAward, LuChevronLeft, LuChevronRight, LuX } from "react-icons/lu";
 import { certificates } from "@/content/portfolio";
@@ -37,7 +38,7 @@ export function Certificates() {
           index="06"
           eyebrow="Certificates / Verified checkpoints"
           title="Proof of the work behind the work."
-          description="Select a certificate to view it in the lightbox. Certificate images are marked TODO until you send them."
+          description="Select a certificate to view it in the lightbox."
           layer="other"
         />
 
@@ -54,19 +55,29 @@ export function Certificates() {
                 type="button"
                 onClick={() => setSelected(index)}
                 aria-label={`View ${cert.title} from ${cert.issuer}`}
-                className="surface-panel group flex h-full w-full flex-col justify-between rounded-xl p-5 text-left transition-colors hover:bg-surface-2"
+                className="surface-panel group flex h-full w-full flex-col overflow-hidden rounded-xl text-left transition-colors hover:bg-surface-2"
               >
-                <div className="flex items-start justify-between gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-bg text-frontend transition-transform group-hover:scale-105">
-                    <LuAward className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <TodoPill label="image TODO" />
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-bg">
+                  {cert.image ? (
+                    <Image
+                      src={cert.image}
+                      alt={`${cert.title} certificate`}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-muted">
+                      <LuAward className="h-7 w-7 text-frontend" aria-hidden="true" />
+                      <TodoPill label="image TODO" />
+                    </div>
+                  )}
                 </div>
-                <div className="mt-5">
+                <div className="flex flex-1 flex-col justify-between gap-3 p-5">
                   <p className="font-code text-[11px] font-semibold tracking-[0.12em] uppercase text-muted">
                     {cert.issuer}
                   </p>
-                  <h3 className="font-display mt-1.5 text-base font-bold leading-snug text-ink">
+                  <h3 className="font-display text-base font-bold leading-snug text-ink">
                     {cert.title}
                   </h3>
                 </div>
@@ -95,54 +106,68 @@ export function Certificates() {
               exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 8 }}
               transition={{ duration: 0.24 }}
               onClick={(event) => event.stopPropagation()}
-              className="surface-panel relative w-full max-w-xl rounded-2xl p-6 sm:p-9"
+              className="surface-panel relative w-full max-w-3xl rounded-2xl p-5 sm:p-7"
             >
               <button
                 type="button"
                 onClick={() => setSelected(null)}
                 aria-label="Close certificate viewer"
                 autoFocus
-                className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink hover:bg-surface-2"
+                className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface text-ink hover:bg-surface-2"
               >
                 <LuX className="h-4 w-4" />
               </button>
 
-              <div className="flex min-h-[220px] flex-col items-center justify-center rounded-xl border border-dashed border-line-strong bg-bg p-8 text-center">
-                <span className="flex h-14 w-14 items-center justify-center rounded-full border border-frontend/40 bg-frontend/10 text-frontend">
-                  <LuAward className="h-7 w-7" aria-hidden="true" />
-                </span>
-                <p className="font-code mt-5 text-[11px] font-semibold tracking-[0.16em] uppercase text-muted">
-                  {current.issuer}
-                </p>
-                <h3 id="certificate-lightbox-title" className="font-display mt-2 text-2xl font-bold text-ink">
-                  {current.title}
-                </h3>
-                <div className="mt-5">
-                  <TodoPill label="Certificate image / URL TODO" />
-                </div>
+              <div className="relative h-[360px] w-full overflow-hidden rounded-xl bg-bg sm:h-[520px]">
+                {current.image ? (
+                  <Image
+                    src={current.image}
+                    alt={`${current.title} certificate from ${current.issuer}`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 768px"
+                    className="object-contain"
+                  />
+                ) : (
+                  <div className="flex h-full w-full flex-col items-center justify-center gap-3 text-center">
+                    <span className="flex h-14 w-14 items-center justify-center rounded-full border border-frontend/40 bg-frontend/10 text-frontend">
+                      <LuAward className="h-7 w-7" aria-hidden="true" />
+                    </span>
+                    <TodoPill label="Certificate image / URL TODO" />
+                  </div>
+                )}
               </div>
 
-              <div className="mt-5 flex items-center justify-between">
-                <span className="font-code text-xs text-muted">
-                  {String(selected + 1).padStart(2, "0")} / {String(certificates.length).padStart(2, "0")}
-                </span>
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    aria-label="Previous certificate"
-                    onClick={() => setSelected((selected - 1 + certificates.length) % certificates.length)}
-                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-line text-ink hover:bg-surface-2"
-                  >
-                    <LuChevronLeft className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Next certificate"
-                    onClick={() => setSelected((selected + 1) % certificates.length)}
-                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-line text-ink hover:bg-surface-2"
-                  >
-                    <LuChevronRight className="h-4 w-4" />
-                  </button>
+              <div className="mt-5 flex items-center justify-between gap-4">
+                <div className="min-w-0">
+                  <p className="font-code text-[11px] font-semibold tracking-[0.16em] uppercase text-muted">
+                    {current.issuer}
+                  </p>
+                  <h3 id="certificate-lightbox-title" className="font-display mt-1 truncate text-xl font-bold text-ink">
+                    {current.title}
+                  </h3>
+                </div>
+                <div className="flex shrink-0 items-center gap-3">
+                  <span className="font-code text-xs text-muted">
+                    {String(selected + 1).padStart(2, "0")} / {String(certificates.length).padStart(2, "0")}
+                  </span>
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      aria-label="Previous certificate"
+                      onClick={() => setSelected((selected - 1 + certificates.length) % certificates.length)}
+                      className="flex h-9 w-9 items-center justify-center rounded-lg border border-line text-ink hover:bg-surface-2"
+                    >
+                      <LuChevronLeft className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Next certificate"
+                      onClick={() => setSelected((selected + 1) % certificates.length)}
+                      className="flex h-9 w-9 items-center justify-center rounded-lg border border-line text-ink hover:bg-surface-2"
+                    >
+                      <LuChevronRight className="h-4 w-4" />
+                    </button>
+                  </div>
                 </div>
               </div>
             </motion.div>

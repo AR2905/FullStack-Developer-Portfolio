@@ -51,6 +51,11 @@ export interface FeaturedProject {
   links: LinkItem[];
   preview: string;
   screenshot: string | null;
+  gallery?: string[];
+  deviceShowcase?: {
+    desktop: string[];
+    mobile: string[];
+  };
 }
 
 export interface CompactProject {
@@ -59,11 +64,13 @@ export interface CompactProject {
   category: "Web" | "Commerce" | "Security" | "Chat" | "Utility";
   stack: string[];
   links: LinkItem[];
+  image?: string;
 }
 
 export interface Certificate {
   issuer: string;
   title: string;
+  image: string | null;
 }
 
 export interface TodoItem {
@@ -83,17 +90,17 @@ export const profile = {
   email: "ash.rd2905@gmail.com",
   linkedin: "https://linkedin.com/in/ashish-v-rathod",
   github: "https://github.com/AR2905",
-  whatsapp: null as string | null,
-  resumeHref: null as string | null,
+  whatsapp: "https://wa.me/919104029656",
+  resumeHref: "/Ashish_V_Rathod_Fullstack_Developer.pdf",
+  navLogo: "/nav-logo.svg",
+  favicon: "/favicon.ico",
 } as const;
 
 export const todoItems: TodoItem[] = [
-  { field: "Resume PDF", detail: "Add the resume file or URL for View resume and Resume download." },
-  { field: "WhatsApp", detail: "Confirm the WhatsApp number (same as phone, or a different one?)." },
   { field: "Quik CV live demo", detail: "Add the live demo URL." },
-  { field: "Featured project screenshots", detail: "Send screenshots of Quik CV, XP Connect, VFC, Hire Track and Halal Beats." },
-  { field: "More projects links", detail: "Add Demo and GitHub URLs for the 12 compact projects." },
-  { field: "Certificate images", detail: "Send certificate images or verification URLs for the 12 certificates." },
+  { field: "Featured project screenshots", detail: "Send screenshots of XP Connect, VFC, Hire Track and Halal Beats." },
+  { field: "More projects links", detail: "Add Demo and GitHub URLs for the remaining compact projects." },
+  { field: "Certificate image", detail: "Add the image for Developer Student Clubs Python Bootcamp." },
 ];
 
 export const about = {
@@ -251,8 +258,22 @@ export const featuredProjects: FeaturedProject[] = [
       { value: "200%", label: "More traffic" },
     ],
     links: [{ label: "Live demo", href: null, kind: "demo" }],
-    preview: "/previews/quik-cv.png",
-    screenshot: null,
+    preview: "/Projects/quikcv/dash.png",
+    screenshot: "/Projects/quikcv/dash.png",
+    deviceShowcase: {
+      desktop: [
+        "/Projects/quikcv/dash.png",
+        "/Projects/quikcv/d1.png",
+        "/Projects/quikcv/d2.png",
+        "/Projects/quikcv/d3.png",
+      ],
+      mobile: [
+        "/Projects/quikcv/m1.png",
+        "/Projects/quikcv/m2.png",
+        "/Projects/quikcv/m3.png",
+        "/Projects/quikcv/m4.png",
+      ],
+    },
   },
   {
     slug: "xp-connect",
@@ -340,6 +361,7 @@ export const externalPortfolios = [
     url: "https://shravani-pujar-portfolio.vercel.app/",
     stack: [],
     color: "var(--layer-frontend)",
+    image: "/Projects/FilmMaker.png",
   },
   {
     name: "Merketing Portfolio",
@@ -347,6 +369,7 @@ export const externalPortfolios = [
     url: "https://www.krunalsolanki.in/",
     stack: ["Next.js", "Tailwind", "GSAP"],
     color: "var(--layer-backend)",
+    image: "/Projects/Marketing Portfolio.png",
   },
   {
     name: "Advitya Solutions",
@@ -354,6 +377,7 @@ export const externalPortfolios = [
     url: "https://advtwebsite.vercel.app/",
     stack: ["AOS", "SEO"],
     color: "var(--layer-database)",
+    image: "/Projects/Advitiya.png",
   },
   {
     name: "Tesia Dairy",
@@ -361,6 +385,7 @@ export const externalPortfolios = [
     url: "https://www.tesiafoods.com/",
     stack: ["Next.js"],
     color: "var(--layer-frontend)",
+    image: "/Projects/Tesia.png",
   },
 ] as const;
 
@@ -371,6 +396,7 @@ export const moreProjects: CompactProject[] = [
     category: "Web" as const,
     stack: [...site.stack],
     links: [{ label: "Demo", href: site.url, kind: "demo" as const }],
+    image: site.image,
   })),
   {
     name: "MERN-MART",
@@ -378,6 +404,7 @@ export const moreProjects: CompactProject[] = [
     category: "Commerce",
     stack: ["MongoDB", "Express", "React", "Node.js", "Stripe", "JWT"],
     links: [{ label: "GitHub", href: null, kind: "github" }, { label: "Demo", href: null, kind: "demo" }],
+    image: "/Projects/Mern Mart.png",
   },
   {
     name: "Secure File Storage",
@@ -385,6 +412,7 @@ export const moreProjects: CompactProject[] = [
     category: "Security",
     stack: ["Flask", "Firebase", "AES + 3DES", "2FA"],
     links: [{ label: "GitHub", href: null, kind: "github" }],
+    image: "/Projects/Secure System.png",
   },
   {
     name: "ChatX",
@@ -392,6 +420,7 @@ export const moreProjects: CompactProject[] = [
     category: "Chat",
     stack: ["MERN", "Socket.io", "Chakra UI"],
     links: [{ label: "GitHub", href: null, kind: "github" }, { label: "Demo", href: null, kind: "demo" }],
+    image: "/Projects/chatX.png",
   },
   {
     name: "Weather App",
@@ -399,6 +428,7 @@ export const moreProjects: CompactProject[] = [
     category: "Utility",
     stack: ["React", "OpenWeatherMap", "Tailwind"],
     links: [{ label: "GitHub", href: null, kind: "github" }, { label: "Demo", href: null, kind: "demo" }],
+    image: "/Projects/Weather App.png",
   },
   {
     name: "My Portfolio",
@@ -406,6 +436,7 @@ export const moreProjects: CompactProject[] = [
     category: "Web",
     stack: ["React"],
     links: [{ label: "GitHub", href: null, kind: "github" }, { label: "Demo", href: null, kind: "demo" }],
+    image: "/Projects/Portfolio.png",
   },
   {
     name: "Gym Landing Page",
@@ -413,6 +444,7 @@ export const moreProjects: CompactProject[] = [
     category: "Web",
     stack: ["HTML", "CSS"],
     links: [{ label: "GitHub", href: null, kind: "github" }, { label: "Demo", href: null, kind: "demo" }],
+    image: "/Projects/Gym.png",
   },
   {
     name: "Digital Inventory",
@@ -420,6 +452,7 @@ export const moreProjects: CompactProject[] = [
     category: "Utility",
     stack: ["HTML", "CSS", "JavaScript", "PHP"],
     links: [{ label: "GitHub", href: null, kind: "github" }],
+    image: "/Projects/Digital Inventory.png",
   },
   {
     name: "Security Monitoring System",
@@ -427,22 +460,26 @@ export const moreProjects: CompactProject[] = [
     category: "Security",
     stack: [],
     links: [{ label: "GitHub", href: null, kind: "github" }],
+    image: "/Projects/SMS.png",
   },
 ];
 
 export const certificates: Certificate[] = [
-  { issuer: "Infosys", title: "HTML5 and CSS3 Advanced" },
-  { issuer: "Infosys", title: "Modern JavaScript" },
-  { issuer: "Infosys", title: "Bootstrap Advanced" },
-  { issuer: "Infosys", title: "React.js" },
-  { issuer: "Infosys", title: "Python" },
-  { issuer: "Infosys", title: "Python Network Programming" },
-  { issuer: "Udemy", title: "HTML and CSS" },
-  { issuer: "Udemy", title: "Python" },
-  { issuer: "The Digital Adda", title: "REST API with Flask" },
-  { issuer: "BP (Forage)", title: "Digital Design and UX" },
-  { issuer: "Developer Student Clubs", title: "Python Bootcamp" },
-  { issuer: "Microsoft Learn Student Ambassadors", title: "Cloud Computing with AWS Bootcamp" },
+  { issuer: "Infosys", title: "HTML5 and CSS3 Advanced", image: "/Certificate/Html5 Css3 Advanced.jpg" },
+  { issuer: "Infosys", title: "Modern JavaScript", image: "/Certificate/Modern Javascript - Infosys.jpg" },
+  { issuer: "Infosys", title: "Bootstrap Advanced", image: "/Certificate/Bootstrap-Advanced.jpg" },
+  { issuer: "Infosys", title: "Bootstrap", image: "/Certificate/Bootstrap.jpg" },
+  { issuer: "Infosys", title: "React.js", image: "/Certificate/React JS.jpg" },
+  { issuer: "Infosys", title: "Python", image: "/Certificate/Basics Of Python - Infosys.jpg" },
+  { issuer: "Infosys", title: "Python Network Programming", image: "/Certificate/Python Network Programming - Infosys.jpg" },
+  { issuer: "Udemy", title: "HTML and CSS", image: "/Certificate/Html-CSS-Udemy.jpg" },
+  { issuer: "Udemy", title: "Python", image: "/Certificate/Python For Beginners - Udemy.jpg" },
+  { issuer: "The Digital Adda", title: "REST API with Flask", image: "/Certificate/TDA-Rest API and Flask.jpg" },
+  { issuer: "BP (Forage)", title: "Digital Design and UX", image: "/Certificate/BP.jpg" },
+  { issuer: "Microsoft Learn Student Ambassadors", title: "Cloud Computing with AWS Bootcamp", image: "/Certificate/MS.jpg" },
+  { issuer: "Google", title: "Google", image: "/Certificate/Google.jpg" },
+  { issuer: "Hackathon", title: "Hackathon", image: "/Certificate/Hackathon.jpg" },
+  { issuer: "Developer Student Clubs", title: "Python Bootcamp", image: null },
 ];
 
 export const stackOrder = ["frontend", "backend", "database", "other"] as const;

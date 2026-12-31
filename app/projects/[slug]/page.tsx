@@ -84,6 +84,98 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
               )}
             </div>
 
+            {project.deviceShowcase ? (
+              <section className="mt-14">
+                <h2 className="font-code text-[11px] font-semibold tracking-[0.16em] uppercase accent-text">
+                  Interface showcase
+                </h2>
+                <p className="mt-2 text-base text-muted">
+                  Desktop and mobile views of the product.
+                </p>
+
+                <div className="mt-8">
+                  <h3 className="font-code text-[10px] font-semibold tracking-[0.14em] uppercase text-muted">
+                    Desktop
+                  </h3>
+                  <div className="mt-4 grid gap-8 sm:grid-cols-2">
+                    {project.deviceShowcase.desktop.map((src, i) => (
+                      <figure key={src}>
+                        <div className="rounded-t-xl border-[6px] border-b-0 border-[#1F2937] bg-[#111827] px-2 pt-2 shadow-xl">
+                          <div className="relative overflow-hidden rounded-t-md bg-[#0B0F19]">
+                            <span className="absolute left-1/2 top-1.5 z-10 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[#374151]" />
+                            <div className="relative aspect-[16/10] w-full">
+                              <Image
+                                src={src}
+                                alt={`${project.name} desktop view ${i + 1}`}
+                                fill
+                                sizes="(max-width: 640px) 100vw, 50vw"
+                                className="object-contain"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                        <div className="mx-auto h-3 w-[110%] -translate-x-[4.5%] rounded-b-xl border-[6px] border-t-0 border-[#1F2937] bg-[#1F2937] shadow-xl">
+                          <div className="mx-auto h-1.5 w-20 rounded-b-md bg-[#374151]" />
+                        </div>
+                        <figcaption className="mt-3 text-center font-code text-[10px] text-muted">
+                          Desktop 0{i + 1}
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-14">
+                  <h3 className="font-code text-[10px] font-semibold tracking-[0.14em] uppercase text-muted">
+                    Mobile
+                  </h3>
+                  <div className="mt-6 grid grid-cols-1 justify-items-center gap-8 min-[420px]:grid-cols-2 lg:grid-cols-4">
+                    {project.deviceShowcase.mobile.map((src, i) => (
+                      <figure key={src} className="w-[150px] sm:w-[190px] lg:w-[205px]">
+                        <div className="relative rounded-[2rem] border-[7px] border-[#1F2937] bg-[#0B0F19] p-1 shadow-xl">
+                          <span className="absolute left-1/2 top-2.5 z-10 h-3.5 w-14 -translate-x-1/2 rounded-full bg-[#1F2937]" />
+                          <div className="relative aspect-[9/19] w-full overflow-hidden rounded-[1.4rem]">
+                            <Image
+                              src={src}
+                              alt={`${project.name} mobile view ${i + 1}`}
+                              fill
+                              sizes="(max-width: 420px) 150px, (max-width: 1024px) 190px, 205px"
+                              className="object-contain"
+                            />
+                          </div>
+                        </div>
+                        <figcaption className="mt-3 text-center font-code text-[10px] text-muted">
+                          Mobile 0{i + 1}
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                </div>
+              </section>
+            ) : project.gallery ? (
+              <section className="mt-8">
+                <h2 className="font-code text-[11px] font-semibold tracking-[0.16em] uppercase accent-text">
+                  Screenshots
+                </h2>
+                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                  {project.gallery.map((src) => (
+                    <div
+                      key={src}
+                      className="relative aspect-[16/10] overflow-hidden rounded-xl border border-line bg-[#0B0F19]"
+                    >
+                      <Image
+                        src={src}
+                        alt={`${project.name} screenshot`}
+                        fill
+                        sizes="(max-width: 640px) 100vw, 50vw"
+                        className="object-cover"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </section>
+            ) : null}
+
             {project.metrics ? (
               <div className="mt-8 grid grid-cols-2 gap-4 rounded-2xl border border-line bg-surface p-5 sm:grid-cols-4 sm:p-7">
                 {project.metrics.map((metric) => (

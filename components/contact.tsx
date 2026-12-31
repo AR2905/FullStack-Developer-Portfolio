@@ -67,15 +67,13 @@ export function Contact() {
               layer="frontend"
             />
             <div className="flex flex-wrap items-center gap-3">
-              <span
-                aria-disabled="true"
-                title="Resume PDF is TODO"
-                className="inline-flex cursor-not-allowed items-center gap-2 rounded-lg bg-ink px-5 py-3 text-sm font-semibold text-bg opacity-85"
+              <ExternalLink
+                href={profile.resumeHref}
+                className="inline-flex items-center gap-2 rounded-lg bg-ink px-5 py-3 text-sm font-semibold text-bg transition-opacity hover:opacity-85"
               >
                 <LuDownload className="h-4 w-4" aria-hidden="true" />
                 Download resume
-                <TodoPill />
-              </span>
+              </ExternalLink>
               <button
                 type="button"
                 onClick={copyEmail}
@@ -132,7 +130,7 @@ export function Contact() {
             © 2027 · {profile.name}
           </p> <p> {profile.title}
           </p>
-          {/* <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2">
             <a
               href={profile.linkedin}
               target="_blank"
@@ -158,7 +156,7 @@ export function Contact() {
             >
               <LuMail className="h-4 w-4" aria-hidden="true" />
             </a>
-          </div> */}
+          </div>
         </footer>
       </div>
     </section>

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { useHydratedReducedMotion } from "@/components/use-hydrated-reduced-motion";
-import { LuArrowDown, LuArrowUpRight, LuDownload, LuLayers } from "react-icons/lu";
+import { LuArrowDown, LuArrowUpRight, LuFile, LuLayers } from "react-icons/lu";
 import { externalPortfolios, featuredProjects, profile, skillGroups, type Layer } from "@/content/portfolio";
 import { ExternalLink } from "@/components/ui";
 import { TransitionLink } from "@/components/transition-link";
@@ -410,7 +410,7 @@ export function Hero() {
                 href={profile.resumeHref}
                 className="inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-3 text-sm font-semibold text-bg transition-opacity hover:opacity-85"
               >
-                <LuDownload className="h-4 w-4" aria-hidden="true" />
+                <LuFile className="h-4 w-4" aria-hidden="true" />
                 View resume
               </ExternalLink>
               <ExternalLink

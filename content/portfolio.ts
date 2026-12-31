@@ -84,7 +84,8 @@ export const profile = {
   title: "Full Stack Developer",
   site: "https://avr-portfolio.vercel.app",
   outcome:
-    "I build every layer of a web application — interface, API and database — so one request travels through the whole stack and comes back cleanly.",
+    // "I build engaging web experiences with interactive & responsive interfaces, scalable backends, and efficient databases, with quality testing and seamless deployment.",
+    "I build every layer of a web application : interactive interface, scalable APIs and efficient database — so one request travels through the whole stack and comes back cleanly.",
   phone: "+91 91040 29656",
   phoneHref: "tel:+919104029656",
   email: "ash.rd2905@gmail.com",

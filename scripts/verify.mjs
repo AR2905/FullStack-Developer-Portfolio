@@ -134,9 +134,9 @@ try {
         if (wireLengths.outerNodes !== 9 || wireLengths.innerNodes !== 4) problems.push(`Orbit split wrong: ${JSON.stringify(wireLengths)}`);
         if (!(wireLengths.inner < wireLengths.outer * 0.65)) problems.push(`Inner wire not shorter than outer: ${JSON.stringify(wireLengths)}`);
         const ringSizes = await page.evaluate(() => {
-          const outer = document.querySelector(".orbit-ring--outer")?.getBoundingClientRect();
-          const inner = document.querySelector(".orbit-ring--inner")?.getBoundingClientRect();
-          return { outer: outer?.width ?? 0, inner: inner?.width ?? 0 };
+          const outer = document.querySelector(".orbit-ring--outer");
+          const inner = document.querySelector(".orbit-ring--inner");
+          return { outer: outer?.offsetWidth ?? 0, inner: inner?.offsetWidth ?? 0 };
         });
         if (!(ringSizes.inner < ringSizes.outer * 0.6)) problems.push(`Skills orbit not inside projects orbit: ${JSON.stringify(ringSizes)}`);
         await setOrbitRate(0);
@@ -211,6 +211,8 @@ try {
         await page.getByRole("button", { name: /View React.js from Infosys/ }).click();
         await page.waitForTimeout(250);
         if (!(await page.getByRole("dialog").isVisible())) problems.push("Certificate lightbox did not open");
+        const certImage = await page.locator('[role="dialog"] img').first().evaluate((img) => img.naturalWidth);
+        if (!certImage) problems.push("Certificate image did not load in lightbox");
         await page.keyboard.press("Escape");
         await page.waitForTimeout(700);
         if (await page.getByRole("dialog").count()) problems.push("Certificate lightbox did not close");

@@ -1,0 +1,164 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { LuArrowLeft, LuArrowUpRight } from "react-icons/lu";
+import { featuredProjects, layerMeta, profile } from "@/content/portfolio";
+import { DetailMotion } from "@/components/project-detail";
+import { LayerPill, LinkButton, TodoPill } from "@/components/ui";
+import { TechIcon } from "@/components/tech-icon";
+import { Nav } from "@/components/nav";
+
+export function generateStaticParams() {
+  return featuredProjects.map((project) => ({ slug: project.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/projects/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const project = featuredProjects.find((item) => item.slug === slug);
+  if (!project) return { title: "Project not found" };
+  return {
+    title: `${project.name} — ${project.subtitle}`,
+    description: project.result.startsWith("TODO") ? project.problem : project.result,
+    openGraph: {
+      title: `${project.name} — ${profile.name}`,
+      description: project.problem,
+      url: `${profile.site}/projects/${project.slug}`,
+    },
+  };
+}
+
+export default async function ProjectDetailPage({ params }: PageProps<"/projects/[slug]">) {
+  const { slug } = await params;
+  const project = featuredProjects.find((item) => item.slug === slug);
+  if (!project) notFound();
+
+  const index = featuredProjects.findIndex((item) => item.slug === slug);
+  const next = featuredProjects[(index + 1) % featuredProjects.length];
+
+  return (
+    <>
+      <Nav />
+      <main id="main" className={`layer-${project.layer}`}>
+        <div className="mx-auto max-w-5xl px-4 pb-20 pt-10 sm:px-6 sm:pt-14 lg:px-8">
+          <DetailMotion>
+            <Link
+              href="/#projects"
+              className="inline-flex items-center gap-2 font-code text-xs font-semibold tracking-[0.12em] uppercase text-muted transition-colors hover:text-ink"
+            >
+              <LuArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              Back to work
+            </Link>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <span className="font-code text-xs font-bold tracking-[0.2em] accent-text">
+                CASE {String(index + 1).padStart(2, "0")} / {String(featuredProjects.length).padStart(2, "0")}
+              </span>
+              <LayerPill layer={project.layer} label={layerMeta[project.layer].label} />
+            </div>
+
+            <h1 className="font-display mt-4 text-4xl font-extrabold tracking-tight text-ink sm:text-6xl">
+              {project.name}
+            </h1>
+            <p className="mt-2 text-lg font-medium text-muted sm:text-xl">{project.subtitle}</p>
+
+            <div
+              data-shared-image
+              style={{ viewTransitionName: "project-hero" }}
+              className="relative mt-9 aspect-[1200/760] overflow-hidden rounded-2xl border border-line bg-[#0B0F19] shadow-lg"
+            >
+              <Image
+                src={project.preview}
+                alt={`${project.name} interface preview`}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 1024px"
+                className="object-cover"
+              />
+              {project.screenshot ? null : (
+                <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded border border-white/20 bg-black/60 px-2.5 py-1 font-code text-[10px] text-white/80 backdrop-blur">
+                  UI preview <TodoPill label="screenshot TODO" />
+                </span>
+              )}
+            </div>
+
+            {project.metrics ? (
+              <div className="mt-8 grid grid-cols-2 gap-4 rounded-2xl border border-line bg-surface p-5 sm:grid-cols-4 sm:p-7">
+                {project.metrics.map((metric) => (
+                  <div key={metric.label}>
+                    <p className="font-display text-2xl font-extrabold accent-text sm:text-3xl">
+                      {metric.value}
+                    </p>
+                    <p className="mt-1 text-xs text-muted">{metric.label}</p>
+                  </div>
+                ))}
+              </div>
+            ) : null}
+
+            <div className="mt-12 grid gap-8 sm:grid-cols-2">
+              <section className="rounded-2xl border border-line bg-surface p-6">
+                <h2 className="font-code text-[11px] font-semibold tracking-[0.16em] uppercase accent-text">
+                  Problem
+                </h2>
+                <p className="mt-3 text-base leading-relaxed text-ink">{project.problem}</p>
+              </section>
+              <section className="rounded-2xl border border-line bg-surface p-6">
+                <h2 className="font-code text-[11px] font-semibold tracking-[0.16em] uppercase accent-text">
+                  My role
+                </h2>
+                <p className="mt-3 text-base leading-relaxed text-ink">{project.myRole}</p>
+              </section>
+            </div>
+
+            <section className="mt-6 rounded-2xl border border-line bg-surface p-6 sm:p-8">
+              <h2 className="font-code text-[11px] font-semibold tracking-[0.16em] uppercase accent-text">
+                Result
+              </h2>
+              <p className="mt-3 text-base leading-relaxed text-ink">{project.result}</p>
+              <ul className="mt-6 space-y-3 border-t border-line pt-6 text-sm leading-relaxed text-muted sm:text-base">
+                {project.details.map((detail) => (
+                  <li key={detail} className="flex gap-3">
+                    <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full accent-bg" />
+                    <span>{detail}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section className="mt-6 rounded-2xl border border-line bg-surface p-6 sm:p-8">
+              <h2 className="font-code text-[11px] font-semibold tracking-[0.16em] uppercase accent-text">
+                Stack
+              </h2>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {project.stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="inline-flex items-center gap-2 rounded-lg border border-line bg-bg px-3 py-1.5 text-xs font-medium text-ink sm:text-sm"
+                  >
+                    <TechIcon label={tech} className="h-4 w-4 accent-text" />
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </section>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              {project.links.map((link) => (
+                <LinkButton key={link.label} item={link} variant="solid" />
+              ))}
+              <Link
+                href={`/projects/${next.slug}`}
+                className="ml-auto inline-flex items-center gap-2 text-sm font-semibold text-ink hover:text-frontend"
+              >
+                Next: {next.name}
+                <LuArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </DetailMotion>
+        </div>
+      </main>
+    </>
+  );
+}

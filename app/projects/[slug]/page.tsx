@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LuArrowLeft, LuArrowUpRight } from "react-icons/lu";
 import { featuredProjects, layerMeta, profile } from "@/content/portfolio";
+import { projectJsonLd, projectSeoDescription, seo } from "@/content/seo";
 import { DetailMotion } from "@/components/project-detail";
 import { LayerPill, LinkButton, TodoPill } from "@/components/ui";
 import { TechIcon } from "@/components/tech-icon";
@@ -19,13 +20,38 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = featuredProjects.find((item) => item.slug === slug);
   if (!project) return { title: "Project not found" };
+  const canonical = `/projects/${project.slug}`;
+  const url = `${seo.siteUrl}${canonical}`;
+  const title = `${project.name} — ${project.subtitle}`;
+  const description = projectSeoDescription(project);
   return {
-    title: `${project.name} — ${project.subtitle}`,
-    description: project.result.startsWith("TODO") ? project.problem : project.result,
+    title,
+    description,
+    keywords: [...project.stack, profile.title, seo.siteName],
+    alternates: { canonical },
+    authors: [{ name: profile.name, url: seo.siteUrl }],
+    robots: { index: true, follow: true },
     openGraph: {
-      title: `${project.name} — ${profile.name}`,
-      description: project.problem,
-      url: `${profile.site}/projects/${project.slug}`,
+      type: "article",
+      locale: "en_US",
+      url,
+      siteName: seo.siteName,
+      title: `${title} — ${profile.name}`,
+      description,
+      images: [
+        {
+          url: project.preview,
+          width: 1200,
+          height: 760,
+          alt: `${project.name} interface preview`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} — ${profile.name}`,
+      description,
+      images: [project.preview],
     },
   };
 }
@@ -250,6 +276,10 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
             </div>
           </DetailMotion>
         </div>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd(project)) }}
+        />
       </main>
     </>
   );

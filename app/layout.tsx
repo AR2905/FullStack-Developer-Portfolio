@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Sora, Inter, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/providers";
 import { profile } from "@/content/portfolio";
+import { seo } from "@/content/seo";
 import "./globals.css";
 
 const sora = Sora({
@@ -24,44 +25,56 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
+const googleVerification = process.env.GOOGLE_SITE_VERIFICATION;
+
 export const metadata: Metadata = {
-  metadataBase: new URL(profile.site),
+  metadataBase: new URL(seo.siteUrl),
   title: {
-    default: `${profile.name} — ${profile.title}`,
+    default: seo.title,
     template: `%s — ${profile.name}`,
   },
-  description: profile.outcome,
-  keywords: [
-    "Full Stack Developer",
-    "Next.js",
-    "TypeScript",
-    "React",
-    "Node.js",
-    "MongoDB",
-    "PostgreSQL",
-    "MERN",
-    "Ashish V Rathod",
-  ],
-  authors: [{ name: profile.name }],
+  description: seo.description,
+  keywords: [...seo.keywords],
+  authors: [{ name: profile.name, url: seo.siteUrl }],
   creator: profile.name,
+  publisher: profile.name,
+  category: "Technology",
   alternates: { canonical: "/" },
-  icons: {
-    icon: profile.favicon,
-    shortcut: profile.favicon,
-  },
   openGraph: {
     type: "website",
-    url: profile.site,
-    siteName: `${profile.name} — Portfolio`,
-    title: `${profile.name} — ${profile.title}`,
-    description: profile.outcome,
+    locale: "en_US",
+    url: seo.siteUrl,
+    siteName: seo.siteName,
+    title: seo.title,
+    description: seo.description,
+    images: [
+      {
+        url: seo.ogImage,
+        width: seo.ogImageWidth,
+        height: seo.ogImageHeight,
+        alt: `${profile.name} — ${profile.title}`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profile.name} — ${profile.title}`,
-    description: profile.outcome,
+    title: seo.title,
+    description: seo.description,
+    images: [
+      {
+        url: seo.ogImage,
+        width: seo.ogImageWidth,
+        height: seo.ogImageHeight,
+        alt: `${profile.name} — ${profile.title}`,
+      },
+    ],
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
+  ...(googleVerification ? { verification: { google: googleVerification } } : {}),
 };
 
 export const viewport: Viewport = {

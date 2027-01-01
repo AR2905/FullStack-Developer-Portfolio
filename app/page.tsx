@@ -1,3 +1,4 @@
+import { homeJsonLd } from "@/content/seo";
 import { Nav } from "@/components/nav";
 import { ScrollLine } from "@/components/scroll-line";
 import { Hero } from "@/components/hero";
@@ -24,6 +25,10 @@ export default function Home() {
         <Certificates />
         <Contact />
       </main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd()) }}
+      />
     </>
   );
 }

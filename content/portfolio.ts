@@ -85,7 +85,7 @@ export const profile = {
   site: "https://avr-portfolio.vercel.app",
   outcome:
     // "I build engaging web experiences with interactive & responsive interfaces, scalable backends, and efficient databases, with quality testing and seamless deployment.",
-    "I build every layer of a web application : interactive interface, scalable APIs and efficient database — so one request travels through the whole stack and comes back cleanly.",
+    "I build every layer of a web application : interactive interface, scalable APIs and efficient database; Backed by quality testing and seamless deployment",
   phone: "+91 91040 29656",
   phoneHref: "tel:+919104029656",
   email: "ash.rd2905@gmail.com",

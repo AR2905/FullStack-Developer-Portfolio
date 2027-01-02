@@ -18,7 +18,7 @@ export default function Home() {
       <main id="main">
         <Hero />
         <About />
-        <Metrics />
+        {/* <Metrics /> */}
         <Experience />
         <Skills />
         <Projects />

@@ -57,7 +57,7 @@ function FeaturedCaseStudy({
             </div>
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0F19]/70 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
             <span className="pointer-events-none absolute bottom-4 right-4 inline-flex translate-y-2 items-center gap-1.5 rounded-lg bg-surface px-3 py-2 text-xs font-semibold text-ink opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-              Open case study
+              Read More
               <LuArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
           </motion.div>
@@ -120,37 +120,40 @@ function FeaturedCaseStudy({
               </div>
             ) : null}
           </div>
+        </div>
+      </div>
 
-          <div className="mt-7">
-            <p className="font-code text-[11px] font-semibold tracking-[0.14em] uppercase text-muted">
-              Stack
-            </p>
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              {project.stack.map((tech) => (
-                <span
-                  key={tech}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-line bg-bg px-2 py-1 text-[11px] font-medium text-muted"
-                >
-                  <TechIcon label={tech} className="h-3.5 w-3.5 accent-text" size={14} />
-                  {tech}
-                </span>
-              ))}
-            </div>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <TransitionLink
-                href={`/projects/${project.slug}`}
-                className="inline-flex items-center gap-2 rounded-lg accent-bg px-4 py-2.5 text-sm font-semibold text-bg dark:text-[#0B0F19]"
+      <div className={`order-1 flex flex-col justify-between px-6 sm:px-8 ${textOrder} lg:px-10`}>
+        <div className="mt-0">
+          <p className="font-code text-[11px] font-semibold tracking-[0.14em] uppercase text-muted">
+            Stack
+          </p>
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {project.stack.map((tech) => (
+              <span
+                key={tech}
+                className="inline-flex items-center gap-1.5 rounded-md border border-line bg-bg px-2 py-1 text-[11px] font-medium text-muted"
               >
-                Case study
-                <LuArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </TransitionLink>
-              {project.links.map((link) => (
-                <LinkButton key={link.label} item={link} />
-              ))}
-            </div>
+                <TechIcon label={tech} className="h-3.5 w-3.5 accent-text" size={14} />
+                {tech}
+              </span>
+            ))}
+          </div>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <TransitionLink
+              href={`/projects/${project.slug}`}
+              className="inline-flex items-center gap-2 rounded-lg accent-bg px-4 py-2.5 text-sm font-semibold text-bg dark:text-[#0B0F19]"
+            >
+              Read More
+              <LuArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </TransitionLink>
+            {project.links.map((link) => (
+              <LinkButton key={link.label} item={link} />
+            ))}
           </div>
         </div>
       </div>
+
     </motion.article>
   );
 }
@@ -239,9 +242,9 @@ export function Projects() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             index="04"
-            eyebrow="Featured work / Full lifecycle"
+            eyebrow="Featured work"
             title="One request, built end to end."
-            description="Five case studies across SaaS, learning platforms, recruitment and streaming."
+            description="Five projects across SaaS, learning platforms, recruitment and streaming."
             layer="backend"
           />
 
@@ -257,7 +260,7 @@ export function Projects() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             index="05"
-            eyebrow="More projects / Archive"
+            eyebrow="More projects"
             title="Smaller builds, same end-to-end habit."
             description="Live client sites link out directly. Remaining demo and repository URLs are marked TODO."
             layer="database"
@@ -270,11 +273,10 @@ export function Projects() {
                 type="button"
                 onClick={() => setCategory(item)}
                 aria-pressed={category === item}
-                className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                  category === item
-                    ? "border-database/50 bg-database/10 text-database"
-                    : "border-line bg-surface text-muted hover:text-ink"
-                }`}
+                className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${category === item
+                  ? "border-database/50 bg-database/10 text-database"
+                  : "border-line bg-surface text-muted hover:text-ink"
+                  }`}
               >
                 {item}
               </button>

@@ -7,6 +7,8 @@ import { SiGithub, SiWhatsapp } from "react-icons/si";
 import { FaLinkedinIn } from "react-icons/fa6";
 import type { ReactNode } from "react";
 import type { Layer, LinkItem } from "@/content/portfolio";
+import { CiGlobe } from "react-icons/ci";
+import { FaGlobe } from "react-icons/fa";
 
 export function SectionHeader({
   index,
@@ -22,17 +24,17 @@ export function SectionHeader({
   layer?: Layer;
 }) {
   return (
-    <header className={`layer-${layer} mb-10 max-w-3xl md:mb-14`}>
-      <div className="mb-4 flex items-center gap-3 font-code text-xs tracking-[0.18em] uppercase">
+    <header className={`layer-${layer} mb-10 md:mb-14`}>
+      {/* <div className="mb-4 flex items-center gap-3 font-code text-xs tracking-[0.18em] uppercase">
         <span className="accent-text font-semibold">{index}</span>
         <span className="h-px w-8 accent-bg opacity-60" />
         <span className="text-muted">{eyebrow}</span>
-      </div>
+      </div> */}
       <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl">
-        {title}
+        {eyebrow}
       </h2>
       {description ? (
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+        <p className="mt-4  text-base leading-relaxed text-muted sm:text-lg">
           {description}
         </p>
       ) : null}
@@ -147,6 +149,8 @@ export function LinkButton({
       <SiGithub className="h-4 w-4" aria-hidden="true" />
     ) : item.kind === "resume" ? (
       <LuDownload className="h-4 w-4" aria-hidden="true" />
+    ) : item.kind === "live" ? (
+      <FaGlobe className="h-4 w-4" aria-hidden="true" />
     ) : (
       <LuArrowUpRight className="h-4 w-4" aria-hidden="true" />
     );

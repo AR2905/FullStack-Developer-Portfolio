@@ -447,7 +447,7 @@ export function Hero() {
             <div className="flex items-center justify-between gap-2 border-b border-line pb-3">
               <span className="font-code inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.14em] uppercase text-muted">
                 {!reduced ? <span className="live-dot h-2 w-2 rounded-full bg-frontend" /> : null}
-                Interactive portfolio map
+                portfolio map
               </span>
               <span className="font-code text-[10px] tracking-[0.1em] uppercase text-muted">hover to slow · click a node</span>
             </div>
@@ -465,7 +465,7 @@ export function Hero() {
                 All projects
               </a>
               <a href="#skills" className="inline-flex items-center gap-1.5 font-code text-[10px] font-semibold tracking-[0.1em] uppercase text-muted transition-colors hover:text-ink">
-                Browse all skills
+                All skills
                 <LuArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </div>

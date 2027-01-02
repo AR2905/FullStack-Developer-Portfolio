@@ -20,7 +20,7 @@ export function Experience() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           index="02"
-          eyebrow="Experience / Through the API"
+          eyebrow="Experience"
           title="Where the request gets handled."
           description="Production work across interfaces, APIs, data models, testing and delivery."
           layer="backend"

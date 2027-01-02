@@ -61,7 +61,7 @@ export function Contact() {
           <div className="min-w-0">
             <SectionHeader
               index="07"
-              eyebrow="Response / Back to the browser"
+              eyebrow="Contact Me"
               title="Send a request my way."
               description="Have an application to build across the frontend, API and database? Reach out directly."
               layer="frontend"
@@ -130,7 +130,7 @@ export function Contact() {
             © 2027 · {profile.name}
           </p> <p> {profile.title}
           </p>
-          <div className="flex items-center gap-2">
+          {/* <div className="flex items-center gap-2">
             <a
               href={profile.linkedin}
               target="_blank"
@@ -156,7 +156,7 @@ export function Contact() {
             >
               <LuMail className="h-4 w-4" aria-hidden="true" />
             </a>
-          </div>
+          </div> */}
         </footer>
       </div>
     </section>

@@ -38,7 +38,7 @@ export function Skills() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           index="03"
-          eyebrow="Skills / Cached & stored"
+          eyebrow="Skills"
           title="Every layer, one toolkit."
           description="Filter the stack by the part of the request it powers."
           layer="database"
@@ -58,11 +58,10 @@ export function Skills() {
                 type="button"
                 onClick={() => setFilter(item.id)}
                 aria-pressed={selected}
-                className={`${layerClass} relative rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
-                  selected
-                    ? "accent-soft accent-border accent-text"
-                    : "border-line bg-surface text-muted hover:text-ink"
-                }`}
+                className={`${layerClass} relative rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${selected
+                  ? "accent-soft accent-border accent-text"
+                  : "border-line bg-surface text-muted hover:text-ink"
+                  }`}
               >
                 {selected && !reduced ? (
                   <motion.span
@@ -90,9 +89,8 @@ export function Skills() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
                 transition={{ duration: 0.25 }}
-                className={`layer-${group.id} surface-panel rounded-2xl p-5 sm:p-6 ${
-                  filter === "all" && group.id === "database" ? "md:col-span-2" : ""
-                }`}
+                className={`layer-${group.id} surface-panel rounded-2xl p-5 sm:p-6 ${filter === "all" && group.id === "database" ? "md:col-span-1" : ""
+                  }`}
               >
                 <div className="mb-5 flex flex-wrap items-start justify-between gap-3 border-b border-line pb-4">
                   <div>

@@ -10,7 +10,7 @@ const stops: { id: string; layer: Layer; label: string }[] = [
   { id: "about", layer: "frontend", label: "UI" },
   { id: "experience", layer: "backend", label: "API" },
   { id: "skills", layer: "database", label: "DB" },
-  { id: "projects", layer: "backend", label: "Case studies" },
+  { id: "projects", layer: "backend", label: "Products" },
   { id: "more", layer: "database", label: "Archive" },
   { id: "certificates", layer: "other", label: "Proof" },
   { id: "contact", layer: "frontend", label: "Contact" },
@@ -69,9 +69,8 @@ export function ScrollLine() {
                   top: `${(index / (stops.length - 1)) * 100}%`,
                   backgroundColor: `var(--layer-${stop.layer})`,
                 }}
-                className={`absolute left-1/2 h-6 w-[3px] -translate-x-1/2 -translate-y-1/2 rounded-full transition-opacity ${
-                  activeId === stop.id ? "opacity-100" : "opacity-30"
-                }`}
+                className={`absolute left-1/2 h-6 w-[3px] -translate-x-1/2 -translate-y-1/2 rounded-full transition-opacity ${activeId === stop.id ? "opacity-100" : "opacity-30"
+                  }`}
               />
             ))}
             <motion.span

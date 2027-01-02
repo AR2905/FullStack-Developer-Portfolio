@@ -1,9 +1,11 @@
+import { text } from "stream/consumers";
+
 export type Layer = "frontend" | "backend" | "database" | "other";
 
 export interface LinkItem {
   label: string;
   href: string | null;
-  kind?: "demo" | "github" | "resume" | "external";
+  kind?: "demo" | "github" | "resume" | "external" | 'live';
 }
 
 export interface SkillGroup {
@@ -106,32 +108,76 @@ export const todoItems: TodoItem[] = [
 
 export const about = {
   intro: "I'm a Full Stack Developer with 2.5 years of experience building web applications and working on different parts of the development process.",
+  // paragraphs: [
+  //   "I primarily work with Next.js, TypeScript, React, JavaScript (ES6+) and Tailwind CSS to build responsive, interactive, easy-to-use interfaces.",
+  //   "On the backend I work with Node.js and Express. I have worked with MongoDB, MySQL and PostgreSQL, and have used Prisma ORM.",
+  //   "I use Playwright for end-to-end testing. I like debugging and making sure the application works properly before it reaches the user.",
+  //   "I'm always learning, and I enjoy turning ideas into web applications people can use.",
+  // ],
+
+
   paragraphs: [
-    "I work mainly with Next.js, TypeScript, React, JavaScript (ES6+) and Tailwind CSS to build responsive, easy-to-use interfaces. I also have experience with Bootstrap and Material UI.",
-    "On the backend I work with Node.js and Express. I have worked with MongoDB, MySQL and PostgreSQL, and have used Prisma ORM.",
-    "I use Playwright for end-to-end testing. I like debugging and making sure the application works properly before it reaches the user.",
-    "I'm always learning, and I enjoy turning ideas into web applications people can use.",
+    "I work across the full development lifecycle, turning product requirements and designs into functional, reliable and user-friendly applications. ",
+    "I enjoy solving complex problems, exploring better approaches and building solutions that are practical and scalable.", "My experience includes working on multiple client and in-house products, collaborating with cross-functional teams, handling production challenges and taking ownership of features from initial development through delivery.",
   ],
   summary:
-    "2+ years building production web apps with the MERN stack and Next.js across 10+ client and in-house products. Responsive UIs, performance and SEO, REST and GraphQL APIs, relational and NoSQL databases, monolithic and microservices architectures. Full lifecycle: requirements, development, testing, deployment, maintenance.",
+    "I focus on understanding requirements, writing maintainable code and building solutions that balance functionality, performance and usability. I take ownership of the entire development lifecycle, from requirement analysis and planning to development, testing, deployment and ongoing maintenance.",
+  // "2+ years building production web apps with the MERN stack and Next.js across 10+ client and in-house products. Responsive UIs, performance and SEO, REST and GraphQL APIs, relational and NoSQL databases, monolithic and microservices architectures. Full lifecycle: requirements, development, testing, deployment, maintenance.",
+  // flow: [
+  //   {
+  //     layer: "frontend" as Layer,
+  //     step: "01",
+  //     title: "Interface",
+  //     text: "Responsive UIs with Next.js, React, TypeScript and Tailwind CSS. Figma-to-code with motion.",
+  //   },
+  //   {
+  //     layer: "backend" as Layer,
+  //     step: "02",
+  //     title: "API",
+  //     text: "REST and GraphQL APIs with Node.js and Express, auth, RBAC and third-party integrations.",
+  //   },
+  //   {
+  //     layer: "database" as Layer,
+  //     step: "03",
+  //     title: "Data",
+  //     text: "MongoDB, MySQL and PostgreSQL with Prisma, plus Redis, testing and deployment.",
+  //   },
+  // ],
   flow: [
     {
       layer: "frontend" as Layer,
       step: "01",
       title: "Interface",
-      text: "Responsive UIs with Next.js, React, TypeScript and Tailwind CSS. Figma-to-code with motion.",
+      text: "Translating designs into responsive, pixel-perfect interfaces with a focus on usability, accessibility, performance and SEO.",
+      stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"]
     },
     {
       layer: "backend" as Layer,
       step: "02",
-      title: "API",
-      text: "REST and GraphQL APIs with Node.js and Express, auth, RBAC and third-party integrations.",
+      title: "API & Logic",
+      text: "Building REST and GraphQL APIs, handling business logic, authentication, authorization and third-party integrations.",
+      stack: ["Node.js", "Express.js", "REST API", "GraphQL"]
     },
     {
       layer: "database" as Layer,
       step: "03",
-      title: "Data",
-      text: "MongoDB, MySQL and PostgreSQL with Prisma, plus Redis, testing and deployment.",
+      title: "Data Management",
+      text: "Designing efficient database schemas, relationships, indexes and queries, with caching for better performance.",
+      stack: ["MongoDB", "PostgreSQL", "MySQL", "Prisma", "Redis"]
+    },
+    {
+      layer: "testing" as Layer,
+      step: "04",
+      title: "Testing & Quality",
+      text: "Validating application functionality, testing critical user flows, debugging issues and ensuring reliable releases.",
+      stack: ["Playwright", "Postman"]
+    },
+    {
+      layer: "deployment" as Layer,
+      step: "05",
+      title: "Deployment & Delivery",
+      text: "Containerizing applications, automating build and deployment workflows, and managing production environments.",
+      stack: ["Docker", "GitHub Actions", "CI/CD", "Linux", "Nginx", "Vercel", "DigitalOcean"]
     },
   ],
 };
@@ -140,7 +186,14 @@ export const metrics: Metric[] = [
   { value: 2.5, suffix: " yrs", decimals: 1, label: "Experience", note: "Building production web apps", layer: "frontend" },
   { value: 10, suffix: "+", label: "Products", note: "Client and in-house", layer: "backend" },
   { value: 1500, suffix: "+", label: "Quik CV users", note: "AI resume builder", layer: "database" },
-  { value: 70, suffix: "%", label: "Less manual work", note: "Resume formatting time", layer: "frontend" },
+  // { value: 5, suffix: "+", label: "Portfolios", note: "Owned portfolios", layer: "frontend" },
+  {
+    value: 3,
+    suffix: "",
+    label: "Developers Mentored",
+    note: "Code reviews and guidance",
+    layer: 'other'
+  },
 ];
 
 export const experience: ExperienceItem[] = [
@@ -214,7 +267,7 @@ export const skillGroups: SkillGroup[] = [
   {
     id: "database",
     label: "Database",
-    description: "The data: storage, queries and cache.",
+    description: "The data: storage & cache",
     items: ["MongoDB", "MySQL", "PostgreSQL", "Redis", "Prisma"],
   },
   {
@@ -258,9 +311,9 @@ export const featuredProjects: FeaturedProject[] = [
       { value: "~40%", label: "Better performance" },
       { value: "200%", label: "More traffic" },
     ],
-    links: [{ label: "Live demo", href: null, kind: "demo" }],
-    preview: "/Projects/quikcv/dash.png",
-    screenshot: "/Projects/quikcv/dash.png",
+    links: [{ label: "Live demo", href: 'https://quikcv.in', kind: "live" }],
+    preview: "/Projects/quikcv/d2.png",
+    screenshot: "/Projects/quikcv/d2.png",
     deviceShowcase: {
       desktop: [
         "/Projects/quikcv/dash.png",
@@ -396,7 +449,7 @@ export const moreProjects: CompactProject[] = [
     description: site.description,
     category: "Web" as const,
     stack: [...site.stack],
-    links: [{ label: "Demo", href: site.url, kind: "demo" as const }],
+    links: [{ label: "Live", href: site.url, kind: "live" as const }],
     image: site.image,
   })),
   {
@@ -404,7 +457,7 @@ export const moreProjects: CompactProject[] = [
     description: "eCommerce with Stripe, JWT and admin panel.",
     category: "Commerce",
     stack: ["MongoDB", "Express", "React", "Node.js", "Stripe", "JWT"],
-    links: [{ label: "GitHub", href: null, kind: "github" }, { label: "Demo", href: null, kind: "demo" }],
+    links: [{ label: "GitHub", href: 'https://github.com/AR2905/E-commerce-', kind: "github" }, { label: "Live", href: 'https://e-commerce-avr.vercel.app/', kind: "live" }],
     image: "/Projects/Mern Mart.png",
   },
   {
@@ -412,7 +465,7 @@ export const moreProjects: CompactProject[] = [
     description: "Flask, Firebase, AES + 3DES hybrid encryption, two-factor authentication.",
     category: "Security",
     stack: ["Flask", "Firebase", "AES + 3DES", "2FA"],
-    links: [{ label: "GitHub", href: null, kind: "github" }],
+    links: [{ label: "GitHub", href: 'https://github.com/AR2905/Secure_Storage_System', kind: "github" }],
     image: "/Projects/Secure System.png",
   },
   {
@@ -420,7 +473,7 @@ export const moreProjects: CompactProject[] = [
     description: "Real-time one-on-one and group chat. MERN, Socket.io, Chakra UI.",
     category: "Chat",
     stack: ["MERN", "Socket.io", "Chakra UI"],
-    links: [{ label: "GitHub", href: null, kind: "github" }, { label: "Demo", href: null, kind: "demo" }],
+    links: [{ label: "GitHub", href: 'https://github.com/AR2905/RealTime-ChatApp', kind: "github" }, { label: "Live", href: 'https://chatx-7yko.onrender.com/', kind: "live" }],
     image: "/Projects/chatX.png",
   },
   {
@@ -428,7 +481,7 @@ export const moreProjects: CompactProject[] = [
     description: "React, OpenWeatherMap, Tailwind, time-of-day backgrounds.",
     category: "Utility",
     stack: ["React", "OpenWeatherMap", "Tailwind"],
-    links: [{ label: "GitHub", href: null, kind: "github" }, { label: "Demo", href: null, kind: "demo" }],
+    links: [{ label: "Live", href: 'https://weathify-globe.vercel.app/', kind: "live" }],
     image: "/Projects/Weather App.png",
   },
   {
@@ -436,7 +489,7 @@ export const moreProjects: CompactProject[] = [
     description: "React personal portfolio.",
     category: "Web",
     stack: ["React"],
-    links: [{ label: "GitHub", href: null, kind: "github" }, { label: "Demo", href: null, kind: "demo" }],
+    links: [{ label: "Live", href: 'https://avr-portfolio.vercel.app/', kind: "live" }],
     image: "/Projects/Portfolio.png",
   },
   {
@@ -444,7 +497,7 @@ export const moreProjects: CompactProject[] = [
     description: "HTML and CSS.",
     category: "Web",
     stack: ["HTML", "CSS"],
-    links: [{ label: "GitHub", href: null, kind: "github" }, { label: "Demo", href: null, kind: "demo" }],
+    links: [{ label: "Live", href: 'https://avr-gym.vercel.app/', kind: "live" }],
     image: "/Projects/Gym.png",
   },
   {
@@ -452,7 +505,7 @@ export const moreProjects: CompactProject[] = [
     description: "Central Police Canteen inventory system. HTML, CSS, JavaScript, PHP.",
     category: "Utility",
     stack: ["HTML", "CSS", "JavaScript", "PHP"],
-    links: [{ label: "GitHub", href: null, kind: "github" }],
+    links: [{ label: "GitHub", href: 'https://github.com/AR2905/Digital_inventory', kind: "github" }],
     image: "/Projects/Digital Inventory.png",
   },
   {
@@ -460,7 +513,7 @@ export const moreProjects: CompactProject[] = [
     description: "PC security scans and recommendations for non-technical users.",
     category: "Security",
     stack: [],
-    links: [{ label: "GitHub", href: null, kind: "github" }],
+    links: [{ label: "GitHub", href: 'https://github.com/AR2905/Security_Monitoring_system', kind: "github" }],
     image: "/Projects/SMS.png",
   },
 ];

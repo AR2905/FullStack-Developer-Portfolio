@@ -36,7 +36,7 @@ export function Certificates() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           index="06"
-          eyebrow="Certificates / Verified checkpoints"
+          eyebrow="Certificates"
           title="Proof of the work behind the work."
           description="Select a certificate to view it in the lightbox."
           layer="other"
